@@ -1,0 +1,172 @@
+/* === Page Transactions === */
+.transactions-page {
+  padding: 20px;
+  background-color: #f8f9fa;
+  min-height: 100%;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* --- Titre --- */
+.transactions-title {
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+/* --- Actions (Ajouter + Export) --- */
+.transactions-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.transactions-actions button {
+  cursor: pointer;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 12px 20px;
+  border: none;
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-primary {
+  background-color: #007bff;
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #0056b3;
+  transform: scale(1.05);
+}
+
+.btn-secondary {
+  background-color: #6c757d;
+  color: white;
+}
+
+.btn-secondary:hover {
+  background-color: #5a6268;
+  transform: scale(1.05);
+}
+
+/* --- Recherche et Filtrage --- */
+.transactions-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.transactions-filters input,
+.transactions-filters select {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  transition: border 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.transactions-filters input:focus,
+.transactions-filters select:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 5px rgba(0,123,255,0.4);
+}
+
+/* --- Tableau --- */
+.transactions-table {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.transactions-header,
+.transaction-row {
+  display: grid;
+  grid-template-columns: 1fr 3fr 2fr 1fr;
+  padding: 12px 15px;
+  align-items: center;
+}
+
+.transactions-header {
+  font-weight: bold;
+  background-color: #007bff;
+  color: white;
+}
+
+.transactions-body {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.transaction-row:nth-child(even) {
+  background-color: #f2f2f2;
+}
+
+.transactions-empty {
+  padding: 20px;
+  text-align: center;
+  color: #777;
+  font-style: italic;
+}
+
+/* --- Montants --- */
+.amount-positive {
+  color: #0a9a00;
+  font-weight: bold;
+}
+
+.amount-negative {
+  color: #d00000;
+  font-weight: bold;
+}
+
+/* --- Pagination --- */
+.pagination {
+  margin-top: 15px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.pagination button {
+  padding: 7px 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.pagination button.active {
+  background-color: #007bff;
+  color: white;
+  border-color: #007bff;
+}
+
+.pagination button:hover:not(.active) {
+  background-color: #e0e0e0;
+}
+
+/* === Responsive === */
+@media (max-width: 600px) {
+  .transactions-header,
+  .transaction-row {
+    grid-template-columns: 1fr 2fr 2fr 1fr;
+    font-size: 13px;
+  }
+
+  .transactions-actions,
+  .transactions-filters {
+    flex-direction: column;
+  }
+
+  .transactions-actions button,
+  .transactions-filters input,
+  .transactions-filters select {
+    width: 100%;
+  }
+}
